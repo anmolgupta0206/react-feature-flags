@@ -1,9 +1,9 @@
-# react-feature-flags
+# react-feature-flagkit
 
-[![npm version](https://img.shields.io/npm/v/react-feature-flags.svg)](https://www.npmjs.com/package/react-feature-flags)
+[![npm version](https://img.shields.io/npm/v/react-feature-flagkit.svg)](https://www.npmjs.com/package/react-feature-flagkit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://www.npmjs.com/package/react-feature-flags)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://www.npmjs.com/package/react-feature-flagkit)
 [![React](https://img.shields.io/badge/React-18%2B%20%7C%2019-blue.svg)](https://react.dev/)
 
 A lightweight, **type-safe** feature flag system for **React** and **React Native**.  
@@ -31,11 +31,11 @@ Zero runtime dependencies. Offline-first. Remote config sync. A/B test primitive
 ## Installation
 
 ```bash
-npm install react-feature-flags
+npm install react-feature-flagkit
 # or
-yarn add react-feature-flags
+yarn add react-feature-flagkit
 # or
-pnpm add react-feature-flags
+pnpm add react-feature-flagkit
 ```
 
 **Peer dependency:** React ≥ 18.0.0
@@ -45,7 +45,7 @@ pnpm add react-feature-flags
 ## Quick Start
 
 ```tsx
-import { FeatureFlagProvider, useFlag, FeatureFlag } from 'react-feature-flags';
+import { FeatureFlagProvider, useFlag, FeatureFlag } from 'react-feature-flagkit';
 
 const flags = [
   { key: 'new-dashboard', defaultValue: false, enabled: true },
@@ -352,7 +352,7 @@ const flags = [{
 ### Override in tests
 
 ```tsx
-import { FeatureFlagProvider } from 'react-feature-flags';
+import { FeatureFlagProvider } from 'react-feature-flagkit';
 
 function renderWithFlags(ui, overrides = {}) {
   return render(
@@ -430,8 +430,8 @@ const { value } = useFlagResult<number>('rate-limit', 100);
 ## Contributing
 
 ```bash
-git clone https://github.com/your-username/react-feature-flags
-cd react-feature-flags
+git clone https://github.com/your-username/react-feature-flagkit
+cd react-feature-flagkit
 npm install
 node run-tests.js   # run test suite (zero deps, uses node:test)
 ```

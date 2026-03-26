@@ -89,7 +89,7 @@ const { serializeFlags, deserializeFlags, STORAGE_KEY } = remote;
 global.assert = assert;
 
 console.log('─'.repeat(60));
-console.log('  react-feature-flags — Test Suite');
+console.log('  react-feature-flagkit — Test Suite');
 console.log('─'.repeat(60));
 
 // ═══════════════════════════════════════════════════════════════════

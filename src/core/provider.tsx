@@ -28,7 +28,9 @@ import {
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
-export const FeatureFlagContext = createContext<FeatureFlagContextValue | null>(null);
+export const FeatureFlagContext = createContext<FeatureFlagContextValue | null>(
+  null,
+);
 
 FeatureFlagContext.displayName = "FeatureFlagContext";
 
@@ -40,7 +42,7 @@ export function useFeatureFlagContext(): FeatureFlagContextValue {
   const ctx = useContext(FeatureFlagContext);
   if (!ctx) {
     throw new Error(
-      "[react-feature-flags] useFeatureFlagContext must be used inside <FeatureFlagProvider>"
+      "[react-feature-flagkit] useFeatureFlagContext must be used inside <FeatureFlagProvider>",
     );
   }
   return ctx;
@@ -64,7 +66,8 @@ export function FeatureFlagProvider({
 }: FeatureFlagProviderProps): React.JSX.Element {
   const [flags, setFlags] = useState<FlagDefinition[]>(staticFlags);
   const [user, setUserState] = useState<UserContext | undefined>(initialUser);
-  const [overrides, setOverrides] = useState<Partial<FlagMap>>(initialOverrides);
+  const [overrides, setOverrides] =
+    useState<Partial<FlagMap>>(initialOverrides);
   const [isLoading, setIsLoading] = useState(Boolean(remote));
   const [lastUpdated, setLastUpdated] = useState<number | null>(null);
   const [error, setError] = useState<Error | null>(null);
@@ -82,10 +85,10 @@ export function FeatureFlagProvider({
   const log = useCallback(
     (...args: unknown[]) => {
       if (debug && typeof console !== "undefined") {
-        console.debug("[react-feature-flags]", ...args);
+        console.debug("[react-feature-flagkit]", ...args);
       }
     },
-    [debug]
+    [debug],
   );
 
   // ─── Apply remote flags (merges with static, remote wins on conflict) ──────
@@ -107,7 +110,7 @@ export function FeatureFlagProvider({
       setError(null);
       log("Flags updated from remote:", remoteFlags.length, "flags");
     },
-    [log]
+    [log],
   );
 
   // ─── Remote fetch & polling ────────────────────────────────────────────────
@@ -130,7 +133,8 @@ export function FeatureFlagProvider({
       // Fall back to cached flags if available
       if (storage) {
         const cached = storage.getItem(STORAGE_KEY);
-        const resolvedCached = cached instanceof Promise ? await cached : cached;
+        const resolvedCached =
+          cached instanceof Promise ? await cached : cached;
         const cachedFlags = deserializeFlags(resolvedCached);
         if (cachedFlags) {
           log("Using cached flags:", cachedFlags.length);
@@ -158,7 +162,8 @@ export function FeatureFlagProvider({
       // Restore from cache first (instant)
       if (storage) {
         const cached = storage.getItem(STORAGE_KEY);
-        const resolvedCached = cached instanceof Promise ? await cached : cached;
+        const resolvedCached =
+          cached instanceof Promise ? await cached : cached;
         const cachedFlags = deserializeFlags(resolvedCached);
         if (cachedFlags && !cancelled) {
           log("Restored from cache:", cachedFlags.length, "flags");
@@ -200,7 +205,7 @@ export function FeatureFlagProvider({
       log(`evaluate("${key}") →`, result.value, `[${result.reason}]`);
       return result;
     },
-    [flags, user, overrides, log]
+    [flags, user, overrides, log],
   );
 
   // ─── Override management ───────────────────────────────────────────────────
@@ -240,7 +245,20 @@ export function FeatureFlagProvider({
       setUser,
       refresh,
     }),
-    [flags, user, overrides, isLoading, lastUpdated, error, evaluate, setOverride, removeOverride, clearOverrides, setUser, refresh]
+    [
+      flags,
+      user,
+      overrides,
+      isLoading,
+      lastUpdated,
+      error,
+      evaluate,
+      setOverride,
+      removeOverride,
+      clearOverrides,
+      setUser,
+      refresh,
+    ],
   );
 
   return (

@@ -1,5 +1,5 @@
 {
-  "name": "react-feature-flags",
+  "name": "react-feature-flagkit",
   "version": "1.0.0",
   "description": "Lightweight, type-safe feature flag system for React and React Native. Zero runtime deps, offline-first, remote config sync, and A/B test primitives.",
   "main": "dist/cjs/index.js",
