@@ -1,0 +1,61 @@
+{
+  "name": "react-feature-flags",
+  "version": "1.0.0",
+  "description": "Lightweight, type-safe feature flag system for React and React Native. Zero runtime deps, offline-first, remote config sync, and A/B test primitives.",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.cjs.json && tsc -p tsconfig.esm.json && tsc -p tsconfig.types.json",
+    "test": "NODE_OPTIONS=--max-old-space-size=4096 node --experimental-vm-modules node_modules/.bin/jest --coverage --passWithNoTests --forceExit",
+    "test:ci": "NODE_OPTIONS=--max-old-space-size=4096 node --experimental-vm-modules node_modules/.bin/jest --coverage --passWithNoTests --ci --forceExit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist coverage"
+  },
+  "keywords": ["react", "react-native", "feature-flags", "feature-toggle", "typescript", "hooks", "a-b-testing", "offline-first", "rollout"],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/jest": "^29.5.14",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.2",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ts-jest": "^29.3.2",
+    "typescript": "^5.8.3"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "jsdom",
+    "watchman": false,
+    "maxWorkers": 1,
+    "coverageProvider": "v8",
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
+    "roots": ["<rootDir>/tests"],
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": ["src/**/*.{ts,tsx}", "!src/**/*.d.ts", "!src/index.ts"],
+    "coverageThreshold": {
+      "global": { "branches": 85, "functions": 90, "lines": 90, "statements": 90 }
+    },
+    "transform": {
+      "^.+\\.(ts|tsx)$": ["ts-jest", { "tsconfig": "tsconfig.jest.json" }]
+    }
+  }
+}
